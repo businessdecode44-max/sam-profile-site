@@ -1,0 +1,12 @@
+.next
+node_modules
+out
+dist
+.env*
+*.tsbuildinfo
+vercel
+.vercel
+.npm-cache
+.chrome-profile
+.edge-profile
+qa-*.png
