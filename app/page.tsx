@@ -6,6 +6,10 @@ import { useMemo, useState } from "react";
 import {
   books,
   caseStudies,
+  communityOutcomes,
+  education,
+  impactStats,
+  professionalDevelopment,
   evidence,
   platforms,
   profile,
@@ -87,7 +91,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-paper text-ink">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-midnight/88 text-white backdrop-blur">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-midnight/95 text-white backdrop-blur">
         <nav className="section-shell flex min-h-16 items-center justify-between gap-6">
           <a
             href="#top"
@@ -98,6 +102,9 @@ export default function Home() {
           <div className="hidden items-center gap-6 text-sm text-white/80 md:flex">
             <a href="#tracks" className="hover:text-white">
               Tracks
+            </a>
+            <a href="#experience" className="hover:text-white">
+              Experience
             </a>
             <a href="#evidence" className="hover:text-white">
               Evidence
@@ -121,60 +128,48 @@ export default function Home() {
         </nav>
       </header>
 
-      <section
-        id="top"
-        className="relative min-h-[92vh] overflow-hidden bg-midnight pt-16 text-white"
-      >
-        <Image
-          src="/images/sam-onwubiko.jpg"
-          alt="Portrait of Dr. Samuel I. Onwubiko"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[62%_34%] opacity-55 md:object-center"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,19,32,0.95)_0%,rgba(11,19,32,0.78)_44%,rgba(11,19,32,0.18)_100%)]" />
-        <div className="section-shell relative flex min-h-[calc(92vh-4rem)] items-end pb-14 pt-24 md:pb-20">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-copper">
-              {profile.credentials}
-            </p>
-            <h1 className="mt-5 font-serif text-5xl leading-[0.98] tracking-normal text-white md:text-7xl">
-              {profile.hero}
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/82">
-              {profile.bio}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="#work"
-                className="inline-flex min-h-12 items-center bg-copper px-6 text-sm font-bold text-white transition hover:bg-white hover:text-midnight focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-4 focus:ring-offset-midnight"
-              >
-                Explore my work
-              </a>
-              <a
-                href={profile.cv}
-                className="inline-flex min-h-12 items-center border border-white/35 px-6 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-midnight focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-4 focus:ring-offset-midnight"
-              >
-                Download CV
-              </a>
+      <section id="top" className="profile-hero relative overflow-hidden bg-midnight pt-16 text-white">
+        <div className="profile-hero-glow" aria-hidden="true" />
+        <div className="section-shell relative">
+          <div className="profile-hero-grid">
+            <div className="profile-hero-copy">
+              <p className="profile-eyebrow">Global health. Local impact.</p>
+              <p className="mt-6 text-xl font-semibold tracking-wide text-white md:text-2xl">{profile.name}</p>
+              <p className="mt-2 text-sm tracking-[0.18em] text-white/70">{profile.credentials}</p>
+              <h1 className="mt-7 max-w-2xl font-serif text-5xl leading-[1.04] md:text-7xl">
+                Better evidence.<br />
+                <span className="profile-hero-accent">Stronger health systems.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-8 text-white/80 md:text-lg">{profile.bio}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#work" className="profile-button-primary">
+                  Explore my work <span aria-hidden="true">↗</span>
+                </a>
+                <a href={profile.cv} download="Dr_Samuel_I_Onwubiko_CV.pdf" className="profile-button-secondary">
+                  Download CV <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <p className="mt-4 text-xs tracking-wide text-white/60">CV updated October 2026 · PDF</p>
             </div>
-            <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden border border-white/20 bg-white/20 text-white md:grid-cols-4">
-              {[
-                ["$1M", "annual savings"],
-                ["35", "hospitals"],
-                ["20,670", "patients reached"],
-                ["220", "pharmacies studied"]
-              ].map(([value, label]) => (
-                <div key={label} className="bg-midnight/68 p-4">
-                  <dt className="font-serif text-3xl">{value}</dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.15em] text-white/70">
-                    {label}
-                  </dd>
+            <div className="profile-portrait-wrap">
+              <div className="profile-portrait-frame">
+                <Image src="/images/sam-onwubiko.jpg" alt="Portrait of Dr. Samuel I. Onwubiko" fill priority sizes="(min-width: 1024px) 430px, (min-width: 768px) 40vw, 90vw" className="object-cover object-top" />
+                <div className="profile-portrait-caption">
+                  <span className="profile-eyebrow">Research to real-world results</span>
+                  <p className="mt-2 font-serif text-2xl">Medicine. Public health.<br />Business insight.</p>
                 </div>
-              ))}
-            </dl>
+              </div>
+              <div className="profile-experience-stamp"><strong>8+</strong><span>years across the<br />U.S. and Africa</span></div>
+            </div>
           </div>
+          <dl className="profile-impact-strip">
+            {impactStats.map((item) => (
+              <div key={item.label}>
+                <dt className="font-serif text-4xl tracking-tight md:text-5xl">{item.value}</dt>
+                <dd className="mt-3 max-w-[15rem] text-xs leading-5 tracking-wide text-white/70">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -190,8 +185,8 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-3xl text-base leading-8 text-ink/72">
-              The public health track helps organizations evaluate programs,
-              costs, outcomes, and impact. The financial literacy track helps
+              The public health track connects research, grant development,
+              health economics, and evaluation to stronger programs. The financial literacy track helps
               people understand economic stability as a practical part of health
               and protection.
             </p>
@@ -201,6 +196,7 @@ export default function Home() {
               <button
                 key={track.id}
                 type="button"
+                aria-pressed={activeTrack === track.id}
                 onClick={() => setActiveTrack(track.id)}
                 className={`min-h-12 px-5 text-left text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-4 ${
                   activeTrack === track.id
@@ -220,22 +216,40 @@ export default function Home() {
 
       <section id="evidence" className="bg-ivory py-20 md:py-24">
         <div className="section-shell">
-          <div className="grid gap-10 lg:grid-cols-[0.62fr_1.38fr]">
+          <div className="profile-community-panel">
+            <div className="profile-community-intro">
+              <p className="profile-eyebrow">Community impact in focus</p>
+              <h2 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">Evaluation that makes<br />progress visible.</h2>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-white/80">Results from an evaluated Baltimore sexual health initiative, measured against its program targets.</p>
+              <a href="https://ambassador-evaluation-dashboard.vercel.app/" target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-3 border-b border-white/50 text-sm font-semibold text-white hover:border-white focus:outline-none focus:ring-2 focus:ring-white">Explore the dashboard <span aria-hidden="true">↗</span></a>
+            </div>
+            <dl className="profile-community-results">
+              {communityOutcomes.map((item) => (
+                <div key={item.label}>
+                  <dt className="text-sm text-white/80">{item.label}</dt>
+                  <dd className="mt-2 font-serif text-5xl text-white">{item.value}</dd>
+                  <dd className="profile-target-chip">{item.target}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="mt-16 grid gap-10 lg:grid-cols-[0.62fr_1.38fr]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-copper">
-                Proof, not promises
+                Selected career achievements
               </p>
               <h2 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">
-                Evidence tied to roles, projects, and deliverables.
+                A track record you can put to work.
               </h2>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {evidence.map((item) => (
                 <article
                   key={item.label}
-                  className="border border-ink/12 bg-white p-6 shadow-line"
+                  className="profile-evidence-card bg-white p-6"
                 >
-                  <h3 className="text-lg font-bold text-ink">{item.label}</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">{item.category}</p>
+                  <h3 className="mt-3 text-lg font-bold text-ink">{item.label}</h3>
                   <p className="mt-3 text-sm leading-7 text-ink/72">
                     {item.proof}
                   </p>
@@ -303,33 +317,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-midnight py-20 text-white md:py-24">
+      <section id="experience" className="bg-midnight py-20 text-white md:py-24">
         <div className="section-shell">
           <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-copper">
-                Impact timeline
+                Experience across borders
               </p>
               <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-                Eight-plus years of public health evidence.
+                From health systems leadership to research and funding.
               </h2>
               <p className="mt-5 text-base leading-8 text-white/72">
-                The story is not only the titles. It is the movement from
-                implementation data to cost savings, evaluation, dashboards,
-                grants, dissemination, and decision support.
+                More than eight years connecting program delivery, health
+                economics, and evaluation across the United States and Africa.
+                Current work spans concurrent roles in research operations and
+                research and business development.
               </p>
             </div>
             <ol className="space-y-5">
               {timeline.map((item) => (
                 <li
                   key={item.years}
-                  className="grid gap-4 border-l border-white/18 pl-5 md:grid-cols-[0.24fr_1fr]"
+                  className="profile-timeline-item grid gap-3 pl-6"
                 >
                   <span className="text-sm font-semibold text-copper">
                     {item.years}
                   </span>
                   <div>
-                    <h3 className="font-bold text-white">{item.title}</h3>
+                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                    <p className="mt-1 text-sm font-medium text-[#a7d8cc]">{item.organization}</p>
                     <p className="mt-2 text-sm leading-7 text-white/68">
                       {item.description}
                     </p>
@@ -337,6 +353,34 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" className="bg-ivory py-20 md:py-24">
+        <div className="section-shell">
+          <div className="grid gap-6 md:grid-cols-[1fr_0.8fr] md:items-end">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-copper">An interdisciplinary foundation</p>
+              <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">Three disciplines.<br />A broader perspective.</h2>
+            </div>
+            <p className="max-w-xl text-base leading-8 text-ink/75">Medical training, health economics, and business management come together in a practical approach to research, evaluation, and resource decisions.</p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {education.map((item) => (
+              <article key={item.short} className="profile-education-card">
+                <div className="flex items-center justify-between gap-4"><p className="font-serif text-4xl text-spruce">{item.short}</p><span className="text-sm font-semibold text-ink/60">{item.year}</span></div>
+                <h3 className="mt-6 text-lg font-bold leading-7">{item.degree}</h3>
+                <p className="mt-2 text-sm leading-7 text-ink/75">{item.institution}</p>
+                {item.focus ? <p className="mt-3 text-xs font-semibold leading-6 text-teal">{item.focus}</p> : null}
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 border-t border-ink/15 pt-7">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink/75">Additional qualifications & professional development</h3>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {professionalDevelopment.map((item) => <li key={item} className="profile-qualification">{item}</li>)}
+            </ul>
           </div>
         </div>
       </section>
@@ -481,9 +525,10 @@ export default function Home() {
             <div className="space-y-4">
               <a
                 href={profile.cv}
+                download="Dr_Samuel_I_Onwubiko_CV.pdf"
                 className="flex min-h-14 items-center justify-between border border-white/20 px-5 text-sm font-bold transition hover:border-copper hover:bg-copper focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-4 focus:ring-offset-midnight"
               >
-                Download CV <span aria-hidden="true">PDF</span>
+                Download updated CV <span aria-hidden="true">PDF · Oct 2026</span>
               </a>
               <a
                 href={profile.portfolio}

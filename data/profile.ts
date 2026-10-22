@@ -38,16 +38,16 @@ export type Book = {
 export const profile = {
   name: "Dr. Samuel I. Onwubiko",
   shortName: "Dr. Sam",
-  credentials: "MD, MPH, MBA",
+  credentials: "MBBS, MPH, MBA",
   location: "Baltimore, Maryland",
   email: "samuelonwubiko22@gmail.com",
   phone: "443-527-7545",
   linkedin: "https://www.linkedin.com/in/samuel-onwubiko",
   hero:
-    "MD. MPH. MBA. Three degrees. One mission: helping people and systems make healthier decisions.",
+    "Better evidence. Stronger health systems.",
   bio:
-    "I work where public health, health economics, evaluation, and financial stability meet. My work helps organizations understand what is working, what it costs, what outcomes are changing, and how to communicate impact in a way people can act on.",
-  cv: "/downloads/Dr_Samuel_I_Onwubiko_CV.pdf",
+    "I bring medical training, public health expertise, and business experience to research, program evaluation, and grant development across the United States and Africa. My focus: turning evidence into better funding decisions and healthier communities.",
+  cv: "/downloads/Dr_Samuel_I_Onwubiko_CV.pdf?v=2026-10-21",
   portfolio: "/downloads/Dr_Samuel_I_Onwubiko_Health_Economics_Evaluation_Portfolio.pdf"
 };
 
@@ -55,20 +55,20 @@ export const tracks: Track[] = [
   {
     id: "public-health",
     label: "Public Health Partner",
-    headline: "Health economics, evaluation, dashboards, and decision-ready evidence.",
+    headline: "Research that informs. Evaluation that improves. Funding that moves work forward.",
     summary:
-      "For public health agencies, nonprofits, healthcare organizations, funders, and community programs that need practical evidence instead of reports that sit on a shelf.",
+      "For public health agencies, nonprofits, healthcare organizations, and funders seeking research, grant development, and evaluation grounded in community needs and measurable outcomes.",
     outcomes: [
-      "Grant and IRB operations at Johns Hopkins School of Medicine",
-      "Health economics, cost analysis, budget impact, and ROI framing",
-      "Evaluation plans, logic models, KPI dashboards, and funder reports"
+      "Three competitive grants secured in one year, supporting nearly $500,000 in funding",
+      "Research and grant operations at Johns Hopkins University School of Medicine",
+      "Evaluation leadership across HIV/STI prevention, HPV vaccination, obesity prevention, and PrEP access"
     ],
     services: [
-      "Evaluation plans and logic models",
-      "Performance measurement and KPI dashboards",
-      "Cost analysis and budget-to-outcome reviews",
-      "Survey and qualitative data analysis",
-      "Funder-ready reports and presentations"
+      "Grant writing and proposal development",
+      "Monitoring, evaluation, and impact assessment",
+      "Cost-effectiveness and budget impact analysis",
+      "Mixed-methods research and evidence synthesis",
+      "Performance dashboards and funder reporting"
     ]
   },
   {
@@ -92,40 +92,70 @@ export const tracks: Track[] = [
   }
 ];
 
+export const impactStats = [
+  { value: "3", label: "competitive grants in one year" },
+  { value: "~$500K", label: "research & public health funding supported" },
+  { value: "~$1M", label: "annual distribution cost savings" },
+  { value: "35", label: "hospitals in HIV treatment program" }
+];
+
+export const communityOutcomes = [
+  { value: "1,957", label: "community participants", target: "196% of target" },
+  { value: "27", label: "educational sessions", target: "450% of target" },
+  { value: "130", label: "PrEP referrals", target: "130% of target" }
+];
+
 export const evidence = [
   {
-    label: "Grant and research operations",
-    proof:
-      "Manages grant timelines, submissions, progress reports, renewals, IRB processes, manuscripts, and literature reviews at Johns Hopkins School of Medicine."
+    label: "Competitive grant acquisition",
+    category: "Funding",
+    proof: "Secured three competitive grants within one year at RND Associates Global, supporting nearly $500,000 in research and public health funding."
   },
   {
-    label: "Evaluation dashboard delivery",
-    proof:
-      "Developed a funder-ready digital reporting system for a Baltimore City Health Department-funded sexual health ambassador program."
+    label: "Evaluation systems in practice",
+    category: "Digital delivery",
+    proof: "Designed and deployed an interactive evaluation dashboard and the EvalVision reporting platform to track program performance, outcomes, and implementation gaps."
   },
   {
-    label: "Cost savings",
-    proof:
-      "Implemented cost-control measures for a USAID-funded drug distribution project, saving approximately $1M annually without compromising care."
+    label: "Research and grant operations",
+    category: "Research",
+    proof: "Coordinates IRB compliance, grant submissions, funder reporting, renewals, evidence synthesis, and scientific publications at Johns Hopkins University School of Medicine."
   },
   {
-    label: "Treatment access",
-    proof:
-      "Directed regional HIV treatment access work across 35 hospitals, reaching 20,670 patients and improving coverage by 96%."
+    label: "Cancer screening and HPV vaccination",
+    category: "Health equity",
+    proof: "Advanced qualitative colorectal cancer screening research among Black immigrants and refugees and supported HPV vaccination implementation and evaluation at Morgan State University."
   },
   {
-    label: "COVID-19 response",
-    proof:
-      "Supported investigations for more than 12,200 contacts and helped optimize sample collection and vaccine access planning."
+    label: "Approximately $1M saved annually",
+    category: "Health economics",
+    proof: "Implemented pharmaceutical distribution cost controls across two states under a USAID-funded program while maintaining patient care standards."
   },
   {
-    label: "PrEP implementation research",
-    proof:
-      "Supported primary research expanding PrEP access across approximately 220 community pharmacies."
+    label: "20,670 patients across 35 hospitals",
+    category: "Health systems",
+    proof: "Directed regional HIV treatment access strategies, increasing service coverage by 96% and contributing to a 15% reduction in operational costs."
+  },
+  {
+    label: "80% shorter patient wait times",
+    category: "Public health response",
+    proof: "Led COVID-19 investigations involving more than 12,200 contacts and redesigned sample collection operations to reduce patient wait times."
+  },
+  {
+    label: "Approximately 220 pharmacies",
+    category: "Implementation science",
+    proof: "Supported PrEP access research at Johns Hopkins, contributing implementation, reimbursement, and market-access evidence from community pharmacies."
   }
 ];
 
 export const caseStudies: CaseStudy[] = [
+  {
+    title: "From funding opportunities to competitive awards",
+    context: "Community health research and implementation programs needed funding aligned with their goals and partnerships.",
+    method: "Assessed funding opportunities, developed strategic proposals, and coordinated partnerships at RND Associates Global.",
+    evidence: "Secured three competitive grants within one year, supporting nearly $500,000 in research and public health funding.",
+    outcome: "Funding to support community health research and public health implementation."
+  },
   {
     title: "Drug distribution cost savings",
     context:
@@ -149,13 +179,13 @@ export const caseStudies: CaseStudy[] = [
       "A treatment-access strategy that connected performance evidence with everyday management decisions."
   },
   {
-    title: "COVID-19 response and vaccine access",
+    title: "COVID-19 response and faster sample collection",
     context:
-      "Public health teams needed rapid contact tracing, sample collection, community risk communication, and vaccine access planning.",
+      "Public health teams needed rapid contact investigations and more efficient sample collection operations.",
     method:
-      "Led epidemiological investigations, sample-site clusterization, facility mapping, and community gatekeeper engagement.",
+      "Led epidemiological investigations and redesigned sample collection operations.",
     evidence:
-      "Supported more than 12,200 contact investigations and helped improve sample flow and vaccine access planning.",
+      "Investigated more than 12,200 COVID-19 contacts and reduced patient wait times by 80%.",
     outcome:
       "A faster, more targeted response approach for underserved populations."
   },
@@ -178,7 +208,7 @@ export const caseStudies: CaseStudy[] = [
     method:
       "Transformed multi-source evaluation data into a privacy-conscious public reporting system with visual analytics.",
     evidence:
-      "Built a funder-ready evaluation dashboard for planning, reporting, and future costing decisions.",
+      "Evaluated a sexual health initiative reaching 1,957 community participants, delivering 27 educational sessions, and recording 130 PrEP referrals.",
     outcome:
       "A more visual and useful evaluation product for program improvement and communication."
   }
@@ -186,12 +216,12 @@ export const caseStudies: CaseStudy[] = [
 
 export const platforms: Platform[] = [
   {
-    name: "Health Economics & Evaluation Studio",
+    name: "EvalVision Public Health Reporting Platform",
     description:
-      "A future home for evaluation plans, dashboards, cost analysis templates, and decision-ready reporting tools.",
-    audience: "Public health teams and nonprofit program leaders",
-    impact: "Turns program data into planning, funding, and improvement evidence.",
-    url: "#"
+      "A web-based reporting platform presenting evaluation outcomes, program achievements, implementation gaps, and performance evidence.",
+    audience: "Funders, public health teams, and program leaders",
+    impact: "Connects program delivery with clear, accessible evaluation evidence.",
+    url: "https://ambassadors-to-promote-sexual-healt.vercel.app/"
   },
   {
     name: "Financial Literacy as Preventive Health",
@@ -220,18 +250,25 @@ export const platforms: Platform[] = [
     url: "https://businessdecodellc.com/digital-products"
   },
   {
-    name: "Interactive Evaluation Dashboard Gallery",
+    name: "Baltimore Sexual Health Ambassador Dashboard",
     description:
-      "A showcase for public health dashboards, funder-ready reporting systems, and privacy-conscious public data presentation.",
+      "An interactive dashboard tracking public health indicators, community engagement, PrEP referrals, and progress against funded program targets.",
     audience: "Funders, agencies, evaluators, and program teams",
     impact: "Demonstrates how evaluation can become visual, practical, and useful.",
     url: "https://ambassador-evaluation-dashboard.vercel.app/",
     links: [
       {
-        label: "Ambassador-evaluation Dashboard",
+        label: "Explore the evaluation dashboard",
         url: "https://ambassador-evaluation-dashboard.vercel.app/"
       }
     ]
+  },
+  {
+    name: "RND Sexual Health Quarter 1 Evaluation Report",
+    description: "A digital quarterly reporting resource presenting sexual health program activities, monitoring findings, and evaluation results.",
+    audience: "Program teams, community partners, and funders",
+    impact: "Makes quarterly program evidence easier to review and communicate.",
+    url: "https://rnd-sexual-health-quarter-1-report.vercel.app/"
   }
 ];
 
@@ -309,51 +346,56 @@ export const books: Book[] = [
 ];
 
 export const toolkit = [
-  "Evaluation plans and logic models",
-  "Cost analysis and budget-to-outcome reviews",
-  "Budget impact and return-on-investment framing",
-  "Outcome measurement and KPI dashboard design",
-  "Survey and qualitative data analysis",
-  "Funder-ready reports and presentations",
-  "Program improvement recommendations",
-  "Health economics evidence synthesis"
+  "Monitoring, evaluation, and impact assessment",
+  "Cost-effectiveness and cost-benefit analysis",
+  "Budget impact, resource allocation, and ROI",
+  "Grant writing and proposal development",
+  "Mixed-methods research and evidence synthesis",
+  "IRB compliance and grant lifecycle management",
+  "KPI development and outcome measurement",
+  "Stata, Excel, and Microsoft Access",
+  "Tableau and interactive reporting platforms",
+  "Digital surveys and research tools"
 ];
 
 export const timeline = [
   {
-    years: "2016-2018",
-    title: "Analytics, forecasting, and HIV program performance",
-    description:
-      "Built practical data and forecasting habits through implementation-focused public health work."
+    years: "Oct 2025 - present",
+    title: "Research and grant operations",
+    organization: "Johns Hopkins University School of Medicine",
+    description: "Coordinates research across multiple awards, including IRB compliance, submissions, renewals, and publications. Supports colorectal cancer screening research and HPV vaccination implementation and evaluation."
   },
   {
-    years: "2018-2021",
-    title: "Cost control and USAID-funded program improvement",
-    description:
-      "Focused on distribution systems, workforce adaptability, implementation monitoring, and savings."
+    years: "Jul 2025 - present",
+    title: "Director of Research and Business Development",
+    organization: "RND Associates Global",
+    description: "Secured three competitive grants in one year, supporting nearly $500,000 in funding. Leads monitoring, evaluation, and impact assessment across obesity prevention, HPV vaccination, STI/HIV prevention, and PrEP access initiatives."
   },
   {
-    years: "2020-2021",
-    title: "COVID-19 response and access planning",
-    description:
-      "Supported epidemiological investigations, sample-site planning, vaccine access, and community communication."
+    years: "Sep 2023 - May 2025",
+    title: "MBA Graduate - Research Assistant",
+    organization: "Johns Hopkins University",
+    description: "Supported PrEP implementation research across approximately 220 community pharmacies, analyzed epidemiological datasets, and communicated findings through evidence summaries and visualizations."
   },
   {
-    years: "2021-2023",
-    title: "Regional HIV treatment access and budgeting",
-    description:
-      "Led multi-hospital treatment access work with KPI monitoring, budgeting, and real-world evidence."
-  },
-  {
-    years: "2023-2025",
-    title: "Johns Hopkins research and PrEP implementation",
-    description:
-      "Supported U.S.-based implementation research, literature reviews, analysis, and stakeholder communication."
-  },
-  {
-    years: "2025-present",
-    title: "Research operations, grants, IRB, dashboards, and dissemination",
-    description:
-      "Manages research operations and builds evaluation products that are useful to funders, teams, and communities."
+    years: "Aug 2018 - Jun 2023",
+    title: "Regional Program Lead / Senior Program Officer",
+    organization: "Achieving Health Nigeria Initiative",
+    description: "Directed HIV treatment access across 35 hospitals, reaching 20,670 patients. Led COVID-19 contact investigations and pharmaceutical cost controls generating approximately $1 million in annual savings."
   }
+];
+
+export const education = [
+  { year: "2025", degree: "Master of Business Administration", short: "MBA", institution: "Johns Hopkins University, Carey Business School" },
+  { year: "2018", degree: "Master of Public Health", short: "MPH", institution: "University of Central Nicaragua", focus: "Health Economics and Outcome Evaluation" },
+  { year: "2011", degree: "Bachelor of Medicine, Bachelor of Surgery", short: "MBBS", institution: "Abia State University" }
+];
+
+export const professionalDevelopment = [
+  "Diploma in Monitoring and Evaluation",
+  "CAPM - Project Management Institute",
+  "CITI Biomedical Human Subjects Research",
+  "Global Health Monitoring and Evaluation",
+  "Project Management and Public Health Program Implementation",
+  "AWS re/Start Training"
 ];
